@@ -580,7 +580,8 @@ if day &lt; 1 or day &gt; 31:
 print(fruit_tuple)
 print(fruit_tuple[0])</code></pre></div></div></div></section>
 <section id="_sets"><h2>Sets</h2><div class="slide-content"><div class="ulist"><ul><li><p>A set is unordered, unique, immutable</p></li><li><p>Duplicate values are removed</p></li></ul></div>
-<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">fruit_set = {"apple", "banana", "cherry", "apple"}
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">any_set = set()
+fruit_set = {"apple", "banana", "cherry", "apple"}
 print(fruit_set)</code></pre></div></div></div></section>
 <section id="_dictionaries"><h2>Dictionaries</h2><div class="slide-content"><div class="ulist"><ul><li><p>A dictionary, or map, contains key-value pairs</p></li><li><p>They are ordered and the keys must be unique</p></li></ul></div>
 <div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">numbers = {
@@ -713,7 +714,7 @@ age {person.calculateAge()}'</code></pre></div></div></div></section>
 <div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">person = Person("Mouse", "Mickey")
 person = Person("Duck", "Donald", 1934)
 person = Person('Tapping', 'Amanda', day=28, month=8, year=1965)</code></pre></div></div></div></section>
-<section id="_encapsulation"><h2>Encapsulation</h2><div class="slide-content"><div class="ulist"><ul><li><p>Attributes can be made visible only to methods</p></li></ul></div>
+<section id="_encapsulation"><h2>Encapsulation</h2><div class="slide-content"><div class="ulist"><ul><li><p>Attributes and methods can be made visible only to methods</p></li><li><p>The <code>__</code> prefix hides things externally</p></li></ul></div>
 <div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">class Person:
     def __init__(person, name, age):
         person.name = name
@@ -730,6 +731,22 @@ person = Person('Tapping', 'Amanda', day=28, month=8, year=1965)</code></pre></d
 <section id="_method_overriding"><h2>Method Overriding</h2><div class="slide-content"><div class="ulist"><ul><li><p>Method with the same name override the superclass method</p></li></ul></div>
 <div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">    def __str__(actor) -&gt; str:
         return f'{super().__str__()} genre {actor.genre}'</code></pre></div></div></div></section>
+<section id="_classes_and_sets"><h2>Classes and Sets</h2><div class="slide-content"><div class="ulist"><ul><li><p>Class objects can be in a set if hash and equality methods are implemented</p></li><li><p>Hash a tuple of attributes to make it unique</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">def __hash__(person):
+    return hash((person.name, person.age))
+
+def __eq__(person, other):
+    return isinstance(other, Person) and \
+        person.name == other.name and person.age == other.age</code></pre></div></div></div></section>
+<section id="_enums"><h2>Enums</h2><div class="slide-content"><div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">from enum import Enum
+
+class Suit(Enum):
+    CLUBS = 1
+    DIAMONDS = 2
+    HEARTS = 3
+    SPADES = 4
+
+print(f'{Suit.HEARTS.name} {Suit.HEARTS.Value}')</code></pre></div></div></div></section>
 <section id="_command_line_input"><h2>Command Line Input</h2><div class="slide-content"><div class="ulist"><ul><li><p>Text can be read in from the keyboard</p></li><li><p>It may need to be type converted or processed</p></li><li><p>The prompt can be omitted</p></li></ul></div>
 <div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">number = int(input('Enter a number: '))</code></pre></div></div></div></section>
 <section id="_console_menu"><h2>Console Menu</h2><div class="slide-content"><div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">while True:
@@ -747,7 +764,140 @@ l List''')
         pass
     else:
         print(f'Invalid option {option}')</code></pre></div></div></div></section>
-<section id="_exercise_4_classes"><h2>Exercise 4: Classes</h2><div class="slide-content"><div class="ulist"><ul><li><p>Write a console menu application to manage a list of objects</p></li><li><p>Read the instructions in <code>PythonExercises.pdf</code> on DaDesktop</p></li></ul></div></div></section></div></div><script src="reveal.js/dist/reveal.js"></script><script>Array.prototype.slice.call(document.querySelectorAll('.slides section')).forEach(function(slide) {
+<section id="_exercise_4_classes"><h2>Exercise 4: Classes</h2><div class="slide-content"><div class="ulist"><ul><li><p>Write a console menu application to manage a list of objects</p></li><li><p>Read the instructions in <code>PythonExercises.pdf</code> on DaDesktop</p></li></ul></div>
+<div style="page-break-after: always;"></div></div></section>
+<section id="_error_handling"><h2>Error Handling</h2><div class="slide-content"><div class="ulist"><ul><li><p>UNIX calls return a number where zero is OK</p></li><li><p>Python programs should return an error number</p></li><li><p>Python runtime and packages usually throw exceptions</p></li><li><p>Robust code must handle errors</p></li><li><p>Some errors maybe recoverable</p></li></ul></div></div></section>
+<section id="_program_errors"><h2>Program Errors</h2><div class="slide-content"><div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">if len(sys.argv) != 4:
+    print(f"Usage {sys.argv[0]}: day month year")
+    exit(1)
+# Implementation
+exit(0)</code></pre></div></div></div></section>
+<section id="_exceptions"><h2>Exceptions</h2><div class="slide-content"><div class="ulist"><ul><li><p>An exception is a subclass of the <code>Exception</code> class</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">try:
+    value = int(input('Enter a number: '))
+    print(value)
+except ValueError:
+    print('Number expected')</code></pre></div></div></div></section>
+<section id="_exception_arguments"><h2>Exception Arguments</h2><div class="slide-content"><div class="ulist"><ul><li><p>Exceptions have arguments which are return by the string method</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">try:
+    value = int(input('Enter a number: '))
+    print(value)
+except ValueError as err:
+    print(f'Number expected {err} {err.args}')</code></pre></div></div></div></section>
+<section id="_multiple_exceptions"><h2>Multiple Exceptions</h2><div class="slide-content"><div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">import sys
+
+try:
+    f = open('myfile.txt')
+    s = f.readline()
+    i = int(s.strip())
+except OSError as err:
+    print("OS error:", err)
+except ValueError:
+    print("Could not convert data to an integer.")
+except Exception as err:
+    print(f"Unexpected {err=}, {type(err)=}")
+    raise</code></pre></div></div></div></section>
+<section id="_finally"><h2>Finally</h2><div class="slide-content"><div class="ulist"><ul><li><p>Python uses else which is executed if no exception thrown</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">for arg in sys.argv[1:]:
+    try:
+        f = open(arg, 'r')
+    except OSError:
+        print('cannot open', arg)
+    else:
+        print(arg, 'has', len(f.readlines()), 'lines')
+        f.close()</code></pre></div></div></div></section>
+<section id="_user_exceptions"><h2>User Exceptions</h2><div class="slide-content"><div class="ulist"><ul><li><p>Use <code>raise</code> to throw an exception</p></li><li><p>User defined exceptions are subclasses of <code>Exception</code></p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">class PersonError(Exception):
+    pass
+
+raise PersonError("Invalid person")</code></pre></div></div></div></section>
+<section id="_unit_testing"><h2>Unit Testing</h2><div class="slide-content"><div class="ulist"><ul><li><p>Python has a package that implements unit testing</p></li><li><p>Files names <code>test*.py</code> can be discovered</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">import unittest
+
+class TestStringMethods(unittest.TestCase):
+
+    def setUp(self): # Called before each test
+        print('Setting up')
+
+    def tearDown(self): # Called after each test
+        print('Tearing down')
+
+if __name__ == '__main__':
+    unittest.main()</code></pre></div></div></div></section>
+<section id="_test_methods"><h2>Test Methods</h2><div class="slide-content"><div class="ulist"><ul><li><p>Only methods starting with test are run</p></li><li><p>The test class has assert methods</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">    def testUpper(self):
+        self.assertEqual('foo'.upper(), 'FOO')</code></pre></div></div></div></section>
+<section id="_assert_methods"><h2>Assert Methods</h2><div class="slide-content"><table class="tableblock frame-all grid-all" style="width:100%"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><thead><tr><th class="tableblock halign-left valign-top">Method</th><th class="tableblock halign-left valign-top">Checks</th></tr><tbody><tr><td class="tableblock halign-left valign-top"><p class="tableblock">assertEqual(a, b)</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">a == b</p></td></tr><tr><td class="tableblock halign-left valign-top"><p class="tableblock">assertNotEqual(a, b)</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">a != b</p></td></tr><tr><td class="tableblock halign-left valign-top"><p class="tableblock">assertTrue(x)</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">bool(x) is True</p></td></tr><tr><td class="tableblock halign-left valign-top"><p class="tableblock">assertFalse(x)</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">bool(x) is False</p></td></tr><tr><td class="tableblock halign-left valign-top"><p class="tableblock">assertIs(a, b)</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">a is b</p></td></tr><tr><td class="tableblock halign-left valign-top"><p class="tableblock">assertIsNot(a, b)</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">a is not b</p></td></tr></table></div></section>
+<section id="_assert_methods_2"><h2>Assert Methods</h2><div class="slide-content"><table class="tableblock frame-all grid-all" style="width:100%"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><thead><tr><th class="tableblock halign-left valign-top">Method</th><th class="tableblock halign-left valign-top">Checks</th></tr><tbody><tr><td class="tableblock halign-left valign-top"><p class="tableblock">assertIsNone(x)</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">x is None</p></td></tr><tr><td class="tableblock halign-left valign-top"><p class="tableblock">assertIsNotNone(x)</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">x is not None</p></td></tr><tr><td class="tableblock halign-left valign-top"><p class="tableblock">assertIn(a, b)</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">a in b</p></td></tr><tr><td class="tableblock halign-left valign-top"><p class="tableblock">assertNotIn(a, b)</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">a not in b</p></td></tr></table></div></section>
+<section id="_assert_methods_3"><h2>Assert Methods</h2><div class="slide-content"><table class="tableblock frame-all grid-all" style="width:100%"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><thead><tr><th class="tableblock halign-left valign-top">Method</th><th class="tableblock halign-left valign-top">Checks</th></tr><tbody><tr><td class="tableblock halign-left valign-top"><p class="tableblock">assertIsInstance(a, b)</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">isinstance(a, b)</p></td></tr><tr><td class="tableblock halign-left valign-top"><p class="tableblock">assertNotIsInstance(a, b)</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">not isinstance(a, b)</p></td></tr><tr><td class="tableblock halign-left valign-top"><p class="tableblock">assertIsSubclass(a, b)</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">issubclass(a, b)</p></td></tr><tr><td class="tableblock halign-left valign-top"><p class="tableblock">assertNotIsSubclass(a, b)</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">not issubclass(a, b)</p></td></tr></table></div></section>
+<section id="_exceptions_2"><h2>Exceptions</h2><div class="slide-content"><div class="ulist"><ul><li><p>If a test throws an exception it fails</p></li><li><p>Expected exception can be checked</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">    def testSplit(self):
+        s = 'hello world'
+        self.assertEqual(s.split(), ['hello', 'world'])
+        with self.assertRaises(TypeError):
+            s.split(2) # Parameter must be a string</code></pre></div></div></div></section>
+<section id="_running_test"><h2>Running Test</h2><div class="slide-content"><div class="ulist"><ul><li><p>Test files can be run explicitly</p></li><li><p>The <code>unittest</code> module can discover tests</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-bash" data-lang="bash">python testStringMethods.py -v
+python -m unittest -v</code></pre></div></div></div></section>
+<section id="_test_driven_development"><h2>Test Driven Development</h2><div class="slide-content"><div class="ulist"><ul><li><p>TDD is an excellent way of developing software</p></li><li><p>Write a test</p></li><li><p>It should fail</p></li><li><p>Implement the code</p></li><li><p>The test should pass</p></li><li><p>It is always safe to refactor code that has tests!</p></li></ul></div></div></section>
+<section id="_tdd_kata"><h2>TDD Kata</h2><div class="slide-content"><div class="ulist"><ul><li><p>Kata is Japanese for shape or form</p></li><li><p>It is a sequence of moves used in martial arts</p></li><li><p>Repetition leads to improvement</p></li><li><p>A TDD Kata is a repeated solo or group TDD coding exercise</p></li></ul></div></div></section>
+<section id="_poker_kata"><h2>Poker Kata</h2><div class="slide-content"><div class="ulist"><ul><li><p>Compare two or more poker hands and find the best</p></li><li><p>Build Card, Hand and Poker classes using TDD</p></li><li><p>Identify the rank of a hand</p></li></ul></div></div></section>
+<section id="_poker_hand_ranks"><h2>Poker Hand Ranks</h2><div class="slide-content"><div class="paragraph"><p>1. Royal Straight Flush, 10 J, Q, K A same suit</p></div>
+<div class="paragraph"><p>2. Straight Flush, 5 consecutive same suit</p></div>
+<div class="paragraph"><p>3. Four of a Kind</p></div>
+<div class="paragraph"><p>4. Full house, a triple and a pair</p></div>
+<div class="paragraph"><p>5. Flush all same suit</p></div></div></section>
+<section id="_poker_hand_ranks_2"><h2>Poker Hand Ranks</h2><div class="slide-content"><div class="paragraph"><p>6. Straight consecutive values</p></div>
+<div class="paragraph"><p>7. Three of a Kind</p></div>
+<div class="paragraph"><p>8. Two Pair</p></div>
+<div class="paragraph"><p>9. Pair</p></div>
+<div class="paragraph"><p>10. Highest card</p></div></div></section>
+<section id="_tdd_kata_in_action"><h2>TDD Kata in Action</h2><div class="slide-content"><div class="ulist"><ul><li><p>Did weekly 2 hour TDD Katas for a bank in Brussels</p></li><li><p>Identifying poker hands proved challenging</p></li><li><p>One person Jérôme found a really neat solution</p></li><li><p>It can identify all of the hands with repeated card values!</p></li></ul></div></div></section>
+<section id="_jérômes_solution_all_different"><h2>Jérôme&#8217;s Solution All Different</h2><div class="slide-content"><div class="ulist"><ul><li><p>Start with a hand 23456</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">count = 0
+2 appears 0 times in 3456 count -&gt; 0
+3 appears 0 times in 456 count -&gt; 0
+4 appears 0 times in 46 count -&gt; 0
+5 appears 0 times in 6 count -&gt; 0
+Count 0 is all different</code></pre></div></div></div></section>
+<section id="_jérômes_solution_pair"><h2>Jérôme&#8217;s Solution Pair</h2><div class="slide-content"><div class="ulist"><ul><li><p>Start with a hand 23425</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">count = 0
+2 appears 1 time in 3425 count -&gt; 1
+3 appears 0 times in 425 count -&gt; 1
+4 appears 0 times in 25 count -&gt; 1
+2 appears 0 times in 5 count -&gt; 1
+Count 1 is a pair</code></pre></div></div></div></section>
+<section id="_jérômes_solution_two_pair"><h2>Jérôme&#8217;s Solution Two Pair</h2><div class="slide-content"><div class="ulist"><ul><li><p>Start with a hand 23423</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">count = 0
+2 appears 1 time in 3423 count -&gt; 1
+3 appears 1 time in 423 count -&gt; 2
+4 appears 0 times in 23 count -&gt; 2
+2 appears 0 times in 3 count -&gt; 2
+Count 2 is two pair</code></pre></div></div></div></section>
+<section id="_jérômes_solution_three_of_a_kind"><h2>Jérôme&#8217;s Solution Three of a Kind</h2><div class="slide-content"><div class="ulist"><ul><li><p>Start with a hand 33435</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">count = 0
+3 appears 2 times in 3435 count -&gt; 2
+3 appears 1 time in 435 count -&gt; 3
+4 appears 0 times in 35 count -&gt; 3
+3 appears 0 times in 5 count -&gt; 3
+Count 3 is three of a kind</code></pre></div></div></div></section>
+<section id="_jérômes_solution_full_house"><h2>Jérôme&#8217;s Solution Full House</h2><div class="slide-content"><div class="ulist"><ul><li><p>Start with a hand 33434</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">count = 0
+3 appears 2 times in 3434 count -&gt; 2
+3 appears 1 time in 434 count -&gt; 3
+4 appears 1 time in 34 count -&gt; 4
+3 appears 0 times in 4 count -&gt; 4
+Count 4 is a full house</code></pre></div></div></div></section>
+<section id="_jérômes_solution_four_of_a_kind"><h2>Jérôme&#8217;s Solution Four of a Kind</h2><div class="slide-content"><div class="ulist"><ul><li><p>Start with a hand 43444</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">count = 0
+4 appears 3 times in 3444 count -&gt; 3
+3 appears 0 times in 444 count -&gt; 3
+4 appears 2 times in 44 count -&gt; 5
+4 appears 1 time in 4 count -&gt; 6
+Count 6 is a four of a kind</code></pre></div></div></div></section>
+<section id="_exercise_5_tdd_kata"><h2>Exercise 5: TDD Kata</h2><div class="slide-content"><div class="ulist"><ul><li><p>Implement the Poker Kata as far as you can get in the time allocated</p></li><li><p>Read the instructions in <code>PythonExercises.pdf</code> on DaDesktop</p></li></ul></div>
+<div style="page-break-after: always;"></div></div></section>
+<section id="_python_packages"><h2>Python Packages</h2><div class="slide-content"><div class="ulist"><ul><li><p>Python includes packages for common tasks</p></li><li><p>There are many third party packages</p></li><li><p>These need to be installed using <code>pip</code></p></li><li><p>Packages often wrap C or C++ code</p></li></ul></div></div></section></div></div><script src="reveal.js/dist/reveal.js"></script><script>Array.prototype.slice.call(document.querySelectorAll('.slides section')).forEach(function(slide) {
   if (slide.getAttribute('data-background-color')) return;
   // user needs to explicitly say he wants CSS color to override otherwise we might break custom css or theme (#226)
   if (!(slide.classList.contains('canvas') || slide.classList.contains('background'))) return;
