@@ -1,0 +1,144 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+INSTALL_PREFIX="${INSTALL_PREFIX:-/usr/local/python3.14}"
+BUILD_DIR="${BUILD_DIR:-$HOME/python3.14-source-build}"
+PY314_BINARY_NAME="${PY314_BINARY_NAME:-python3.14}"
+PY314_BIN="$INSTALL_PREFIX/bin/$PY314_BINARY_NAME"
+PY314_FORCE_REBUILD="${PY314_FORCE_REBUILD:-0}"
+
+require_cmd() {
+	if ! command -v "$1" >/dev/null 2>&1; then
+		printf 'Missing required command: %s\n' "$1" >&2
+		exit 1
+	fi
+}
+
+for cmd in python3 awk; do
+	require_cmd "$cmd"
+done
+
+mkdir -p "$BUILD_DIR"
+
+require_build_cmds() {
+	for cmd in wget tar make gcc sha256sum sudo nproc readlink; do
+		require_cmd "$cmd"
+	done
+}
+
+install_command_link() {
+	local target="$1"
+	local link="/usr/local/bin/$PY314_BINARY_NAME"
+
+	if [ -e "$link" ] && [ ! -L "$link" ]; then
+		printf 'Refusing to overwrite non-symlink: %s\n' "$link" >&2
+		exit 1
+	fi
+
+	if [ -L "$link" ]; then
+		current_target="$(readlink -f "$link" 2>/dev/null || true)"
+		if [ -n "$current_target" ] && [ "$current_target" != "$target" ]; then
+			printf 'Updating %s from %s to %s\n' "$link" "$current_target" "$target"
+		fi
+	fi
+
+	sudo ln -sfn "$target" "$link"
+}
+
+fetch_release_metadata() {
+	python3 - <<'PY'
+import gzip
+import re
+from urllib.request import urlopen
+
+source_html = urlopen("https://www.python.org/getit/source/", timeout=20).read()
+if source_html.startswith(b"\x1f\x8b"):
+    source_html = gzip.decompress(source_html)
+source_html = source_html.decode("utf-8")
+
+stable = source_html.split("Pre-releases", 1)[0]
+versions = sorted(
+    set(re.findall(r"Python (3\.14\.\d+) -", stable)),
+    key=lambda version: tuple(map(int, version.split("."))),
+)
+if not versions:
+    raise SystemExit("Could not find a stable Python 3.14.x release")
+
+version = versions[-1]
+tag = version.replace(".", "")
+release_html = urlopen(f"https://www.python.org/downloads/release/python-{tag}/", timeout=20).read()
+if release_html.startswith(b"\x1f\x8b"):
+    release_html = gzip.decompress(release_html)
+release_html = release_html.decode("utf-8")
+
+row = re.search(
+    r'<tr>\s*<td><a href="(?P<url>[^"]*Python-' + re.escape(version) + r'\.tar\.xz)">XZ compressed source tarball</a></td>.*?<code class="checksum">(?P<checksum>.*?)</code>',
+    release_html,
+    re.S,
+)
+if not row:
+    raise SystemExit("Could not find the XZ source tarball checksum")
+
+checksum_text = re.sub(r"<[^>]+>", "", row.group("checksum"))
+sha256 = re.sub(r"[^0-9a-f]", "", checksum_text)
+if len(sha256) != 64:
+    raise SystemExit(f"Unexpected SHA-256 checksum length: {len(sha256)}")
+
+print(f"PY314_VERSION='{version}'")
+print(f"PY314_URL='{row.group('url')}'")
+print(f"PY314_SHA256='{sha256}'")
+PY
+}
+
+metadata_file="$BUILD_DIR/python314-release.env"
+fetch_release_metadata >"$metadata_file"
+# shellcheck source=/dev/null
+. "$metadata_file"
+
+printf 'Using Python %s\n' "$PY314_VERSION"
+
+if [ -x "$PY314_BIN" ]; then
+	current_version="$("$PY314_BIN" --version | awk '{print $2}')"
+	if [ "$current_version" = "$PY314_VERSION" ] && [ "$PY314_FORCE_REBUILD" != "1" ]; then
+		printf 'Python %s already installed at %s\n' "$current_version" "$PY314_BIN"
+		exit 0
+	fi
+fi
+
+require_build_cmds
+
+cd "$BUILD_DIR"
+archive="Python-${PY314_VERSION}.tar.xz"
+srcdir="Python-${PY314_VERSION}"
+
+sudo rm -rf -- "$srcdir"
+rm -f -- "$archive"
+wget -O "$archive" "$PY314_URL"
+printf '%s  %s\n' "$PY314_SHA256" "$archive" | sha256sum -c -
+tar -xf "$archive"
+
+cd "$srcdir"
+configure_args=(--with-ensurepip=install "--prefix=$INSTALL_PREFIX")
+if [ -n "${PY314_CONFIGURE_EXTRA:-}" ]; then
+	# shellcheck disable=SC2206
+	extra_args=($PY314_CONFIGURE_EXTRA)
+	configure_args+=("${extra_args[@]}")
+fi
+
+./configure "${configure_args[@]}"
+make -j"$(nproc)"
+sudo make altinstall
+
+printf '%s\n' "$INSTALL_PREFIX/lib" | sudo tee "/etc/ld.so.conf.d/${PY314_BINARY_NAME}.conf" >/dev/null
+sudo ldconfig
+
+if [ -x "$PY314_BIN" ]; then
+	install_command_link "$PY314_BIN"
+	"$PY314_BIN" --version
+	cd "$BUILD_DIR"
+	sudo rm -rf -- "$srcdir"
+	rm -f -- "$archive"
+else
+	printf 'Build completed, but %s was not found.\n' "$PY314_BIN" >&2
+	exit 1
+fi
