@@ -449,6 +449,12 @@ string 'things'!'''
 
 qqs = """This also is for long "quoted"
 string 'things'!"""</code></pre></div></div></div></section>
+<section id="_raw_strings"><h2>Raw Strings</h2><div class="slide-content"><div class="ulist"><ul><li><p>Strings prefixed with r or R are raw strings</p></li><li><p>Escape sequences are not processed</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">&gt;&gt;&gt; print('Hello\tworld\n')
+Hello     world
+
+&gt;&gt;&gt; print(r'Hello\tworld\n')
+Hello\tworld\n</code></pre></div></div></div></section>
 <section id="_formatted_strings"><h2>Formatted Strings</h2><div class="slide-content"><div class="ulist"><ul><li><p>Strings prefixed with f of F can have embedded variables or expressions</p></li><li><p>Replacements for existing string formatting using % or format()</p></li><li><p>Variable must exist!</p></li><li><p>Works with single, double and triple quotes</p></li></ul></div>
 <div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">name = 'Phill'
 city = 'Montpellier'
@@ -629,7 +635,7 @@ else: print(f"{sys.argv[1]} is not a number")</code></pre></div></div></div></se
 <div class="listingblock"><div class="content"><pre class="highlight"><code class="language-bash" data-lang="bash">python3.14 -m venv venv
 source venv/bin/activate
 python --version</code></pre></div></div></div></section>
-<section id="_packages"><h2>Packages</h2><div class="slide-content"><div class="ulist"><ul><li><p>A Python package contains share Python code</p></li><li><p>It is a directory which contains a file <code>__init__.py</code></p></li><li><p>The init file can be empty or contain initialisation code</p></li><li><p>A directory <code>utils/__pycache__</code> will be created on use</p></li></ul></div>
+<section id="_packages"><h2>Packages</h2><div class="slide-content"><div class="ulist"><ul><li><p>A Python package contains share Python code</p></li><li><p>It is a directory which contains a file <code>__init__.py</code></p></li><li><p>The init file can be empty or contain initialisation code</p></li><li><p>A directory <code>utils/__pycache__</code> will be created on use</p></li><li><p>WARNING avoid package name clashes!</p></li></ul></div>
 <div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">mkdir utils
 touch utils/__init__.py</code></pre></div></div></div></section>
 <section id="_package_file"><h2>Package File</h2><div class="slide-content"><div class="ulist"><ul><li><p>Create a file <code>utils/usage.py</code></p></li></ul></div>
@@ -661,7 +667,7 @@ pip install numpy</code></pre></div></div></div></section>
 <section id="_package_versioning"><h2>Package Versioning</h2><div class="slide-content"><div class="ulist"><ul><li><p>Applications often require specific versions of packages</p></li><li><p>Pip can print the versions of installed packages</p></li></ul></div>
 <div class="listingblock"><div class="content"><pre class="highlight"><code class="language-bash" data-lang="bash">pip freeze
 numpy==2.5.2</code></pre></div></div></div></section>
-<section id="_package_requirements"><h2>Package Requirements</h2><div class="slide-content"><div class="ulist"><ul><li><p>An application should specify dependencies in `requirements.txt `</p></li><li><p>It contains a list of packages with optional versions</p></li></ul></div>
+<section id="_package_requirements"><h2>Package Requirements</h2><div class="slide-content"><div class="ulist"><ul><li><p>An application should specify dependencies in a requirements.txt file</p></li><li><p>It contains a list of packages with optional versions</p></li></ul></div>
 <div class="listingblock"><div class="content"><pre class="highlight"><code class="language-bash" data-lang="bash">pip install -r requirements.txt</code></pre></div></div></div></section>
 <section id="_exercise_3_python_packages"><h2>Exercise 3: Python Packages</h2><div class="slide-content"><div class="ulist"><ul><li><p>Write Python program that takes a positive integer parameter and prints it as a string</p></li><li><p>Read the instructions in <code>PythonExercises.pdf</code> on DaDesktop</p></li></ul></div>
 <div style="page-break-after: always;"></div></div></section>
@@ -671,6 +677,11 @@ numpy==2.5.2</code></pre></div></div></div></section>
 <section id="_functions_typing"><h2>Functions Typing</h2><div class="slide-content"><div class="ulist"><ul><li><p>Function parameters and return values can be typed</p></li><li><p>It makes the code more readable</p></li><li><p>The types are only enforced at runtime!</p></li></ul></div>
 <div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">def add(a: int, b: int) -&gt; int:
     return a + b</code></pre></div></div></div></section>
+<section id="_lambda_functions"><h2>Lambda Functions</h2><div class="slide-content"><div class="ulist"><ul><li><p>Lambdas are one line anonymous functions</p></li><li><p>Asigned to variables or passed to functions</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">x = lambda a : a + 10
+print(x(5))
+x = lambda a, b, c : a + b + c
+print(x(5, 6, 2))</code></pre></div></div></div></section>
 <section id="_object_oriented_programming"><h2>Object Oriented Programming</h2><div class="slide-content"><div class="ulist"><ul><li><p>Objects make code more modular</p></li><li><p>An object should do only one thing well</p></li><li><p>Objects are defined using classes</p></li><li><p>Objects have their own attributes and methods</p></li><li><p>Python libraries make extensive use of classes</p></li></ul></div></div></section>
 <section id="_classes"><h2>Classes</h2><div class="slide-content"><div class="ulist"><ul><li><p>Class <code>Person</code> needs a variable to refer to the current instance</p></li><li><p>Java mandates <code>this</code></p></li><li><p>In Python and Go it is a parameter that can have any name</p></li><li><p>Python documentation strongly recommends <code>self</code></p></li><li><p>Go prefers a meaningful name like <code>person</code></p></li><li><p>What do you think?</p></li></ul></div></div></section>
 <section id="_person_class_example"><h2>Person Class Example</h2><div class="slide-content"><div class="ulist"><ul><li><p>It is good practice to put a class in a separate file <code>person.py</code> or <code>Person.py</code></p></li><li><p><code>__init__()</code> is a constructor, <code>date</code> is a class</p></li></ul></div>
@@ -897,7 +908,36 @@ Count 4 is a full house</code></pre></div></div></div></section>
 Count 6 is a four of a kind</code></pre></div></div></div></section>
 <section id="_exercise_5_tdd_kata"><h2>Exercise 5: TDD Kata</h2><div class="slide-content"><div class="ulist"><ul><li><p>Implement the Poker Kata as far as you can get in the time allocated</p></li><li><p>Read the instructions in <code>PythonExercises.pdf</code> on DaDesktop</p></li></ul></div>
 <div style="page-break-after: always;"></div></div></section>
-<section id="_python_packages"><h2>Python Packages</h2><div class="slide-content"><div class="ulist"><ul><li><p>Python includes packages for common tasks</p></li><li><p>There are many third party packages</p></li><li><p>These need to be installed using <code>pip</code></p></li><li><p>Packages often wrap C or C++ code</p></li></ul></div></div></section></div></div><script src="reveal.js/dist/reveal.js"></script><script>Array.prototype.slice.call(document.querySelectorAll('.slides section')).forEach(function(slide) {
+<section id="_python_packages"><h2>Python Packages</h2><div class="slide-content"><div class="ulist"><ul><li><p>Python includes packages for common tasks</p></li><li><p>There are many third party packages</p></li><li><p>These need to be installed using <code>pip</code></p></li><li><p>Packages often wrap C or C++ code</p></li></ul></div></div></section>
+<section id="_builtin_packages"><h2>Builtin Packages</h2><div class="slide-content"><table class="tableblock frame-all grid-all" style="width:100%"><colgroup><col style="width:50%"><col style="width:50%"></colgroup><thead><tr><th class="tableblock halign-left valign-top">Package</th><th class="tableblock halign-left valign-top">Purpose</th></tr><tbody><tr><td class="tableblock halign-left valign-top"><p class="tableblock">datetime</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">Date and time functions</p></td></tr><tr><td class="tableblock halign-left valign-top"><p class="tableblock">enum</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">Enumerated types</p></td></tr><tr><td class="tableblock halign-left valign-top"><p class="tableblock">os</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">Operating system interface</p></td></tr><tr><td class="tableblock halign-left valign-top"><p class="tableblock">sys</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">Python runtime interface</p></td></tr><tr><td class="tableblock halign-left valign-top"><p class="tableblock">unittest</p></td><td class="tableblock halign-left valign-top"><p class="tableblock">Unit testing framework</p></td></tr></table></div></section>
+<section id="_list_directory"><h2>List Directory</h2><div class="slide-content"><div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">import os
+
+def FindFiles(dir: str, ext: str):
+    files = [f for f in os.listdir(dir)
+             if f.lower().endswith(ext)]
+    return [f'{dir}/{name}' for name in files]
+
+if __name__ == '__main__':
+    print(FindFiles('data', '.csv'))</code></pre></div></div></div></section>
+<section id="_pandas"><h2>Pandas</h2><div class="slide-content"><div class="ulist"><ul><li><p>Panda "Panel Analysis" "Python Data Analysis"</p></li><li><p>It can work with messy data</p></li><li><p>It can find correlation between columns</p></li><li><p>It can delete rows of bad data</p></li></ul></div></div></section>
+<section id="_csv_files"><h2>CSV Files</h2><div class="slide-content"><div class="ulist"><ul><li><p>Pandas can read an clean up comma separated values</p></li><li><p>Printing large data shows first and last 5 rows and 3 columns</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">import pandas
+
+data = pandas.read_csv('pressure.csv')
+print(data)</code></pre></div></div></div></section>
+<section id="_cleaning_headers"><h2>Cleaning Headers</h2><div class="slide-content"><div class="ulist"><ul><li><p>Headers are used as keys for data access</p></li><li><p>They will often need simplifying</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python"># 'Left [mm]' -&gt; 'Left'
+data.rename(columns = lambda col: re.sub(r'\[.*$', '', col), inplace = True)
+data.columns = file.data.columns.str.strip()</code></pre></div></div></div></section>
+<section id="_missing_values"><h2>Missing Values</h2><div class="slide-content"><div class="ulist"><ul><li><p>Pandas can handle missing values</p></li><li><p>Operations return a new data frame or can change existing</p></li><li><p>Rows with missing values can be delete or values changed</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">data.dropna(inplace = True)
+data.fillna(0.0, inplace = True)
+data.fillna({'Left': 0.5, 'Sum': 0.0}, inplace = True)</code></pre></div></div></div></section>
+<section id="_column_data"><h2>Column Data</h2><div class="slide-content"><div class="ulist"><ul><li><p>Column data can be indexed by column name</p></li><li><p>Errors can be raise exception or coerce to NaN</p></li><li><p>Return data is a Pandas Series object</p></li><li><p>This can be converted to a NumPy array</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">column = pandas.to_numeric(data['Wall thickness'], errors='coerce')
+npa = column.to_numpy()</code></pre></div></div></div></section>
+<section id="_numpy"><h2>Numpy</h2><div class="slide-content"><div class="ulist"><ul><li><p>NumPy is a Python wrapper around C Scientific libraries</p></li><li><p>It supports multi-dimensional arrays</p></li><li><p>It has fast mathematical operations on arrays</p></li></ul></div></div></section>
+<section id="_exercise_project"><h2>Exercise: Project</h2></section></div></div><script src="reveal.js/dist/reveal.js"></script><script>Array.prototype.slice.call(document.querySelectorAll('.slides section')).forEach(function(slide) {
   if (slide.getAttribute('data-background-color')) return;
   // user needs to explicitly say he wants CSS color to override otherwise we might break custom css or theme (#226)
   if (!(slide.classList.contains('canvas') || slide.classList.contains('background'))) return;
