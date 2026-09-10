@@ -420,11 +420,14 @@ ul.byline li + li {
 <div style="page-break-after: always;"></div></div></section>
 <section id="_python_versions"><h2>Python Versions</h2><div class="slide-content"><div class="ulist"><ul><li><p>Python 2.0 was released on 16 October 2000</p></li><li><p>Python 2.7 was end-of-life in 2020 but still used</p></li><li><p>Python 2 code will not run under Python 3 due to changed syntax</p></li><li><p>Python 3.0 was released on 3 December 2008</p></li><li><p>Python 3.9 is at end-of-life</p></li><li><p>Python 3.14.7 was released on 5 August 2026</p></li></ul></div>
 <div style="page-break-after: always;"></div></div></section>
+<section id="_project"><h2>Project</h2><div class="slide-content"><div class="ulist"><ul><li><p>Already have lattice histogram example to implement</p></li><li><p>Need one or two real world examples to implement</p></li><li><p>It can be refactoring existing code</p></li></ul></div>
+<div style="page-break-after: always;"></div></div></section>
 <section id="_python_program"><h2>Python Program</h2><div class="slide-content"><div class="ulist"><ul><li><p>Python is written in C and Python</p></li><li><p>Python code is compiled into assembler-like bytecode</p></li><li><p>The bytecode can change between Versions</p></li><li><p>Bytecode is executed by the CPython virtual machine</p></li><li><p>Python can link and execute shared libraries written in other languages</p></li></ul></div></div></section>
 <section id="_performance_example"><h2>Performance Example</h2><div class="slide-content"><div class="ulist"><ul><li><p>Astrophysics software needing a lot of computation was written in Java</p></li><li><p>Java compiles to a bytecode with highly optimised execution</p></li><li><p>The Java program executed in a few minutes</p></li><li><p>It was rewritten in Python and took hours to run!</p></li><li><p>It was rewritten in Go, which compiles to machine code, and ran in seconds!</p></li></ul></div></div></section>
 <section id="_artificial_intelligence_software"><h2>Artificial Intelligence Software</h2><div class="slide-content"><div class="ulist"><ul><li><p>Many software tools used for machine learning are written in Python</p></li><li><p>If they were written in pure Python they would take years to run!</p></li><li><p>Python is used as a wrapper around fast libraries written in C or C++</p></li></ul></div></div></section>
+<section id="_runtime_issues"><h2>Runtime Issues</h2><div class="slide-content"><div class="ulist"><ul><li><p>Compiler can catch many types of error</p></li><li><p>Most Python errors are detected at runtime</p></li><li><p>Runtime errors normally throw exceptions</p></li><li><p>Exceptions generate messy, cryptic stack traces</p></li><li><p>Expect to do detective work!</p></li></ul></div></div></section>
 <section id="_python_development"><h2>Python Development</h2><div class="slide-content"><div class="ulist"><ul><li><p>Python programs can be written using any text editor</p></li><li><p>There are IDEs</p></li><li><p>Visual Studio Code has Python plugins and is commonly used</p></li></ul></div></div></section>
-<section id="_installing_python"><h2>Installing Python</h2><div class="slide-content"><div class="ulist"><ul><li><p>Python can be downloaded from <a href="https://www.python.org/downloads/" class="bare">https://www.python.org/downloads/</a></p></li><li><p>The installed version is <code>python --version</code></p></li><li><p>Installs as <code>python</code>, <code>python3</code> and <code>python3.14</code></p></li><li><p>There can be multiple versions installed - need to clean up</p></li><li><p>macOS requires a <code>python2</code></p></li></ul></div></div></section>
+<section id="_installing_python"><h2>Installing Python</h2><div class="slide-content"><div class="ulist"><ul><li><p>Python can be downloaded from <a href="https://www.python.org/downloads/" class="bare">https://www.python.org/downloads/</a></p></li><li><p>The installed version is <code>python --version</code></p></li><li><p>Installs as <code>python</code>, <code>python3</code> and <code>python3.14</code></p></li><li><p>There can be multiple versions installed - need to clean up</p></li><li><p>macOS requires a <code>python2</code></p></li><li><p>The course material assumes Python 3.14</p></li></ul></div></div></section>
 <section id="_python_packaging_authority_pypa"><h2>Python Packaging Authority (PyPA)</h2><div class="slide-content"><div class="ulist"><ul><li><p>Manage Python packaging tools</p></li><li><p>pip (Pip Installs Packages)</p></li><li><p>Virtual environments (venv) link to a specific Python version</p></li></ul></div></div></section>
 <section id="_dadesktop"><h2>DaDesktop</h2><div class="slide-content"><div class="ulist"><ul><li><p>DaDesktop is a virtual desktop developed by NobleProg</p></li><li><p>Instructors create a desktop from Linux or Windows</p></li><li><p>The desktop is saved and all attendees get a copy</p></li><li><p>Your desktop can be available after the class</p></li><li><p>Course desktop is based on Debian Linux</p></li><li><p>Course materials are on the desktop</p></li></ul></div></div></section>
 <section id="_do_now_examine_dadesktop"><h2>Do Now! Examine DaDesktop</h2><div class="slide-content"><div class="ulist"><ul><li><p>Activities on the top left start and switch applications</p></li><li><p>Open the course material <code>Python.html</code> and <code>PythonExercises.pdf</code></p></li><li><p>Open a terminal window</p></li><li><p>VSCode is installed for editing</p></li></ul></div>
@@ -468,6 +471,9 @@ print(f"Today is {today:%B %d, %Y}") # Aug 03, 2026
 a = 10
 b = 13
 print(f'{a} + {b} = {a + b}')</code></pre></div></div></div></section>
+<section id="_formatted_strings_3"><h2>Formatted Strings</h2><div class="slide-content"><div class="ulist"><ul><li><p>Number formatting can be added to limit decimal places, exponential notation and percentages</p></li><li><p>There is a cheat sheet in the Python directory on DaDesktop</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">pi = 3.1415926
+print(f'{pi:.2f}')</code></pre></div></div></div></section>
 <section id="_exercise_1_variables"><h2>Exercise 1: Variables</h2><div class="slide-content"><div class="ulist"><ul><li><p>Read the instructions in <code>PythonExercises.pdf</code> on DaDesktop</p></li></ul></div>
 <div style="page-break-after: always;"></div></div></section>
 <section id="_program_control"><h2>Program Control</h2><div class="slide-content"><div class="ulist"><ul><li><p>Comments start with a #</p></li><li><p>Indenting code is mainly used for readability in most languages</p></li><li><p>Indentation is part of Python syntax!</p></li><li><p>Always use the same 2, 3 or 4 spaces, NEVER use tabs!</p></li></ul></div>
@@ -927,17 +933,97 @@ data = pandas.read_csv('pressure.csv')
 print(data)</code></pre></div></div></div></section>
 <section id="_cleaning_headers"><h2>Cleaning Headers</h2><div class="slide-content"><div class="ulist"><ul><li><p>Headers are used as keys for data access</p></li><li><p>They will often need simplifying</p></li></ul></div>
 <div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python"># 'Left [mm]' -&gt; 'Left'
-data.rename(columns = lambda col: re.sub(r'\[.*$', '', col), inplace = True)
+data.rename(columns = lambda col: re.sub(r'\[.*$', '', col), \
+            inplace = True)
 data.columns = file.data.columns.str.strip()</code></pre></div></div></div></section>
 <section id="_missing_values"><h2>Missing Values</h2><div class="slide-content"><div class="ulist"><ul><li><p>Pandas can handle missing values</p></li><li><p>Operations return a new data frame or can change existing</p></li><li><p>Rows with missing values can be delete or values changed</p></li></ul></div>
 <div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">data.dropna(inplace = True)
 data.fillna(0.0, inplace = True)
 data.fillna({'Left': 0.5, 'Sum': 0.0}, inplace = True)</code></pre></div></div></div></section>
 <section id="_column_data"><h2>Column Data</h2><div class="slide-content"><div class="ulist"><ul><li><p>Column data can be indexed by column name</p></li><li><p>Errors can be raise exception or coerce to NaN</p></li><li><p>Return data is a Pandas Series object</p></li><li><p>This can be converted to a NumPy array</p></li></ul></div>
-<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">column = pandas.to_numeric(data['Wall thickness'], errors='coerce')
-npa = column.to_numpy()</code></pre></div></div></div></section>
-<section id="_numpy"><h2>Numpy</h2><div class="slide-content"><div class="ulist"><ul><li><p>NumPy is a Python wrapper around C Scientific libraries</p></li><li><p>It supports multi-dimensional arrays</p></li><li><p>It has fast mathematical operations on arrays</p></li></ul></div></div></section>
-<section id="_exercise_project"><h2>Exercise: Project</h2></section></div></div><script src="reveal.js/dist/reveal.js"></script><script>Array.prototype.slice.call(document.querySelectorAll('.slides section')).forEach(function(slide) {
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">species = data['Species'].to_numpy()
+flippers = pandas.to_numeric(data['Flipper length'], \
+                             errors='coerce').to_numpy()</code></pre></div></div></div></section>
+<section id="_numpy"><h2>NumPy</h2><div class="slide-content"><div class="ulist"><ul><li><p>NumPy is a Python wrapper around C Scientific libraries</p></li><li><p>It supports multi-dimensional arrays</p></li><li><p>It has fast mathematical operations on arrays</p></li></ul></div></div></section>
+<section id="_numpy_array"><h2>NumPy Array</h2><div class="slide-content"><div class="ulist"><ul><li><p>A NumPy array behaves like a list</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">arr = numpy.array([1.7, 8.5, 6.4, 3.2, 9.4])
+print(f'arr[0] {arr[0]}')
+print(f'arr[-1] {arr[-1]}')
+print(f'arr[1:3] {arr[1:3]}')</code></pre></div></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-bash" data-lang="bash">arr[0] 1.7
+arr[-1] 9.4
+arr[1:3] [8.5 6.4]</code></pre></div></div></div></section>
+<section id="_check_numerics"><h2>Check Numerics</h2><div class="slide-content"><div class="ulist"><ul><li><p>NumPy has functions to check value types and return bool</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">np.isnan(np.nan)
+np.isnat(np.datetime64("2016-01-01"))
+np.isneginf(-np.inf)
+np.isposinf(np.inf)
+np.iscomplex([1+1j, 1+0j, 4.5, 3, 2, 2j])</code></pre></div></div></div></section>
+<section id="_nan_check"><h2>NaN Check</h2><div class="slide-content"><div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">arr1 = numpy.array([1.6, numpy.nan, 2.4, 6.3, 3.1])
+nan1 = numpy.isnan(arr1)
+print(nan1)
+print(~nan1)</code></pre></div></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-bash" data-lang="bash">[False  True False False False]
+[ True False  True  True  True]</code></pre></div></div></div></section>
+<section id="_nan_filter"><h2>NaN Filter</h2><div class="slide-content"><div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">arr1 = numpy.array([1.6, numpy.nan, 2.4, 6.3, 3.1])
+print(~numpy.isnan(arr1))
+print(arr1[~numpy.isnan(arr1)])</code></pre></div></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-bash" data-lang="bash">[ True False  True  True  True]
+[1.6 2.4 6.3 3.1]</code></pre></div></div></div></section>
+<section id="_composite_nan_filter"><h2>Composite NaN Filter</h2><div class="slide-content"><div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">arr1 = numpy.array([1.6, numpy.nan, 2.4, 6.3, 3.1])
+arr2 = numpy.array([numpy.nan, 7.3, 2.9, 6.6, 3.5])
+nan12 = ~numpy.isnan(arr1) &amp; ~numpy.isnan(arr2)
+print(arr1[nan12])
+print(arr2[nan12])</code></pre></div></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-bash" data-lang="bash">[2.4 6.3 3.1]
+[2.9 6.6 3.5]</code></pre></div></div></div></section>
+<section id="_numpy_functions"><h2>NumPy Functions</h2><div class="slide-content"><div class="ulist"><ul><li><p>Can get a unique sorted list</p></li><li><p>Can calculate values - need to remove any NaN</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">numpy.unique(species)
+flippers.min()
+flippers.max()
+numpy.average(flippers)</code></pre></div></div></div></section>
+<section id="_column_values"><h2>Column Values</h2><div class="slide-content"><div class="ulist"><ul><li><p>Columns values can be compared to a value</p></li><li><p>Numeric operators <code>&lt; &lt;= &gt; &gt;=</code> can also be used</p></li><li><p>There is an implicit loop over the entries</p></li><li><p>It returns an array of booleans</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">mask = species == 'Adele'
+mask = (species == 'Adele') &amp; ~numpy.isnan(flippers)</code></pre></div></div></div></section>
+<section id="_value_range"><h2>Value Range</h2><div class="slide-content"><div class="ulist"><ul><li><p>NumPy can produce a range of equally spaced numbers</p></li><li><p>It is half open - end value not included</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">bars = 50
+wallMin = lattice.wallThickness.min()
+wallMax = lattice.wallThickness.max()
+interval = (wallMin + wallMax) / bars
+bins = numpy.arange(wallMin, wallMax + interval / 2, interval)</code></pre></div></div></div></section>
+<section id="_numpy_histogram"><h2>NumPy Histogram</h2><div class="slide-content"><div class="ulist"><ul><li><p>From an array of values and optional weights</p></li><li><p>Bins can be a number or an array of bin edges</p></li><li><p>Optional value range defaults to min and max</p></li><li><p>If density is true values are probability density 0-1</p></li><li><p>Returns arrays of values and bin edges</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">numpy.histogram(a, bins=10, range=None, \
+                density=None, weights=None)</code></pre></div></div></div></section>
+<section id="_exercise_6_numpy"><h2>Exercise 6: NumPy</h2><div class="slide-content"><div class="ulist"><ul><li><p>Use Pandas and NumPy to process a CSV file</p></li><li><p>Read the instructions in <code>PythonExercises.pdf</code> on DaDesktop</p></li></ul></div></div></section>
+<section id="_scipy"><h2>SciPy</h2><div class="slide-content"><div class="ulist"><ul><li><p>SciPy (Scientific Python) is used for scientific and technical computing</p></li><li><p>It is based on NumPy</p></li><li><p>Provides modules for optimization, integration and linear algebra</p></li><li><p>Supports statistics, signal processing and interpolation</p></li><li><p>Designed for efficient scientific and numerical computations</p></li></ul></div></div></section>
+<section id="_signal_peaks"><h2>Signal Peaks</h2><div class="slide-content"><div class="ulist"><ul><li><p>SciPy signal can find peaks in an array of data</p></li><li><p>The distance eliminates smaller peaks</p></li><li><p>Returns the indices of peaks and a properties dictionary</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">from scipy.signal import find_peaks
+
+peaks, _ = find_peaks(hist, distance=10)</code></pre></div></div></div></section>
+<section id="_matplotlib"><h2>Matplotlib</h2><div class="slide-content"><div class="ulist"><ul><li><p>Graphics library for plotting data</p></li><li><p>A figure can have units "cm", "in" or "px"</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">import matplotlib.pyplot as pyplot
+
+pyplot.figure(figsize=(400, 500, "px"))</code></pre></div></div></div></section>
+<section id="_simple_plot"><h2>Simple Plot</h2><div class="slide-content"><div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">pyplot.figure(figsize=(400, 500, "px"))
+pyplot.title('Simple Plot')
+pyplot.xlabel('X-axis')
+pyplot.ylabel('Y-axis')
+pyplot.plot([1, 2, 3, 4, 5], [2, 3, 5, 7, 11])
+pyplot.show()</code></pre></div></div></div></section>
+<section id="_plotting_histograms"><h2>Plotting Histograms</h2><div class="slide-content"><div class="ulist"><ul><li><p>There is a wrapper around the NumPy histogram</p></li><li><p>The data can be an array of arrays of data</p></li><li><p>Each data array has a colour and a legend can be displayed</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">colours = ['tab:red', 'tab:orange', 'tab:green', 'tab:cyan', \
+           'tab:blue', 'tab:purple']
+pyplot.hist(massdata, label=specieslabel, color=colours)
+pyplot.legend()</code></pre></div></div></div></section>
+<section id="_plotting_histograms_2"><h2>Plotting Histograms</h2><div class="slide-content"><div class="ulist"><ul><li><p>NumPy histograms can be plotted directly</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">counts, bins = np.histogram(x)
+pyplot.stairs(counts, bins)
+pyplot.bar(counts, bins)</code></pre></div></div></div></section>
+<section id="_more_plotting"><h2>More Plotting</h2><div class="slide-content"><div class="ulist"><ul><li><p>A vertical axis line can be drawn</p></li></ul></div>
+<div class="listingblock"><div class="content"><pre class="highlight"><code class="language-python" data-lang="python">pyplot.axvline(x, ymin, ymax, color='g', linestyle='-', label='X1')</code></pre></div></div></div></section>
+<section id="_exercise_7_plotting"><h2>Exercise 7: Plotting</h2><div class="slide-content"><div class="ulist"><ul><li><p>Use NumPy and Matplotlib to display penguin data</p></li><li><p>Read the instructions in <code>PythonExercises.pdf</code> on DaDesktop</p></li></ul></div></div></section>
+<section id="_project_2"><h2>Project</h2><div class="slide-content"><div class="ulist"><ul><li><p>A data file <code>B3142 0.3mm lattice.csv</code> has been provided.</p></li><li><p>What is the data and what is it used for?</p></li><li><p>Choose this and/or another real world project.</p></li><li><p>Design the Python program.</p></li><li><p>Implement on or more projects.</p></li></ul></div></div></section>
+<section id="_course_summary"><h2>Course Summary</h2><div class="slide-content"><div class="ulist"><ul><li><p>The Python material is in a public GitHub repo</p></li><li><p>You can keep DaDesktop on request</p></li><li><p>Any questions</p></li><li><p>Thank you for attending</p></li></ul></div></div></section></div></div><script src="reveal.js/dist/reveal.js"></script><script>Array.prototype.slice.call(document.querySelectorAll('.slides section')).forEach(function(slide) {
   if (slide.getAttribute('data-background-color')) return;
   // user needs to explicitly say he wants CSS color to override otherwise we might break custom css or theme (#226)
   if (!(slide.classList.contains('canvas') || slide.classList.contains('background'))) return;
